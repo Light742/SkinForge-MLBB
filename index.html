@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkinForge MLBB — Free Client-Side Skin Studio for Android</title>
+<meta name="description" content="Download SkinForge MLBB for Android. Browse 1,232+ skins across 134 heroes with 1-tap backup & restore, in-match mini-patch sync, and Shizuku support (no root required).">
+<meta name="theme-color" content="#07111D">
+<meta property="og:title" content="SkinForge MLBB — Client-Side Skin Studio for Android">
+<meta property="og:description" content="Browse 1,232+ MLBB skins across 134 heroes. 1-tap apply, safe backup & restore, Shizuku support, and built-in OTA updates.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://light742.github.io/SkinForge-MLBB/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2363F0CB'/%3E%3Cstop offset='1' stop-color='%2352D8FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='14' y='14' width='80' height='80' rx='24' fill='url(%23g)'/%3E%3Cpath fill='%23041A1B' d='M54,30 C56.2,43.5 64.5,51.8 78,54 C64.5,56.2 56.2,64.5 54,78 C51.8,64.5 43.5,56.2 30,54 C43.5,51.8 51.8,43.5 54,30 Z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg-top: #0B1C2C;
+    --bg: #07111D;
+    --bg-deep: #040B13;
+    --surface: #0D1B2A;
+    --surface-raised: #122538;
+    --surface-high: #193249;
+    --mint: #63F0CB;
+    --mint-deep: #1DBB9A;
+    --cyan: #52D8FF;
+    --gold: #F6CB72;
+    --violet: #B59AFF;
+    --text: #F4FAFD;
+    --text-2: #95ABBC;
+    --text-muted: #647C8F;
+    --border: #213A50;
+    --border-soft: #182D40;
+    --on-accent: #03251F;
+    --success: #69E5A8;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 50% -120px, rgba(82, 216, 255, 0.14), transparent 65%),
+                radial-gradient(900px 500px at 85% 15%, rgba(99, 240, 203, 0.09), transparent 60%),
+                linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 38%, var(--bg-deep) 100%);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+
+  a { color: var(--mint); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top nav */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(7, 17, 29, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 64px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--text);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    font-size: 1.05rem;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 34px; height: 34px; flex: 0 0 auto; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .nav-links a { color: var(--text-2); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--mint), var(--cyan));
+    color: var(--on-accent) !important;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .nav-cta:hover { filter: brightness(1.06); }
+
+  /* Hero */
+  .hero {
+    padding: 58px 0 36px;
+    text-align: center;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(99, 240, 203, 0.1);
+    border: 1px solid rgba(99, 240, 203, 0.28);
+    color: var(--mint);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .pill .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 8px var(--mint);
+  }
+  h1 {
+    margin: 18px auto 14px;
+    max-width: 720px;
+    font-size: clamp(2.1rem, 5.4vw, 3.35rem);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -1.2px;
+  }
+  .grad {
+    background: linear-gradient(135deg, var(--mint) 0%, var(--cyan) 65%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    margin: 0 auto 28px;
+    max-width: 600px;
+    color: var(--text-2);
+    font-size: 1.05rem;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 26px;
+    border-radius: 16px;
+    font-weight: 750;
+    font-size: 1rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .14s ease, filter .14s ease, border-color .14s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--mint), var(--cyan));
+    color: var(--on-accent);
+    box-shadow: 0 10px 30px rgba(99, 240, 203, 0.22);
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary {
+    background: var(--surface-raised);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--mint); }
+  .meta-line {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+  .meta-line strong { color: var(--text-2); font-weight: 600; }
+
+  /* Stats strip */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 34px 0 46px;
+  }
+  .stat {
+    background: rgba(13, 27, 42, 0.82);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: -0.6px;
+    color: var(--text);
+  }
+  .stat-num.mint { color: var(--mint); }
+  .stat-num.gold { color: var(--gold); }
+  .stat-num.cyan { color: var(--cyan); }
+  .stat-label { font-size: 0.82rem; color: var(--text-2); margin-top: 2px; }
+
+  /* Sections */
+  section { padding: 30px 0; }
+  .sec-head { margin-bottom: 22px; }
+  .sec-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 6px;
+  }
+  h2 {
+    margin: 0 0 6px;
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    letter-spacing: -0.5px;
+  }
+  .sec-sub { margin: 0; color: var(--text-2); font-size: 0.96rem; }
+
+  /* Phone preview cards */
+  .previews {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .phone {
+    background: linear-gradient(180deg, #0D2034 0%, #07111D 100%);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .phone-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    padding: 0 4px;
+  }
+  .phone-pill {
+    width: 44px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--border);
+  }
+  .mock-card {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 13px;
+  }
+  .mock-title { font-size: 0.9rem; font-weight: 750; color: var(--text); margin: 0 0 4px; }
+  .mock-sub { font-size: 0.76rem; color: var(--text-2); margin: 0; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .badge-mint { background: rgba(99, 240, 203, 0.14); color: var(--mint); }
+  .badge-gold { background: rgba(246, 203, 114, 0.15); color: var(--gold); }
+  .badge-violet { background: rgba(181, 154, 255, 0.16); color: var(--violet); }
+  .mock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    font-size: 0.78rem;
+  }
+  .mock-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 650;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    color: var(--text-2);
+  }
+  .chip.active { background: rgba(99, 240, 203, 0.15); border-color: rgba(99, 240, 203, 0.4); color: var(--mint); }
+  .progress-track {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--surface);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--mint), var(--cyan));
+    border-radius: 99px;
+  }
+  .phone-caption {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 0.8rem;
+    color: var(--text-2);
+    text-align: center;
+  }
+
+  /* Features */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: rgba(13, 27, 42, 0.85);
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+    padding: 22px;
+  }
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(99, 240, 203, 0.12);
+    color: var(--mint);
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--text-2); font-size: 0.92rem; }
+
+  /* Steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--mint), var(--cyan));
+    color: var(--on-accent);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+  }
+
+  /* Security / release box */
+  .verify-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    display: grid;
+    gap: 14px;
+  }
+  .hash-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .hash-row code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--mint);
+    word-break: break-all;
+    flex: 1 1 260px;
+  }
+  .mini-btn {
+    background: var(--surface-raised);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn:hover { border-color: var(--mint); }
+
+  /* Optional web ad slot — completely hidden until an ad script/element is placed inside */
+  .ad-slot {
+    margin: 22px auto;
+    text-align: center;
+  }
+  .ad-slot:empty { display: none; }
+
+  /* FAQ */
+  details {
+    background: rgba(13, 27, 42, 0.85);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--mint); font-size: 1.25rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 10px 0 0; color: var(--text-2); font-size: 0.93rem; }
+
+  /* Share banner */
+  .share-box {
+    background: linear-gradient(135deg, rgba(99, 240, 203, 0.11), rgba(82, 216, 255, 0.08));
+    border: 1px solid rgba(99, 240, 203, 0.28);
+    border-radius: 22px;
+    padding: 26px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .share-box h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .share-box p { margin: 0; color: var(--text-2); font-size: 0.92rem; }
+
+  footer {
+    margin-top: 44px;
+    border-top: 1px solid var(--border-soft);
+    padding: 28px 0 42px;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+  }
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 12px;
+  }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a { color: var(--text-2); }
+
+  @media (max-width: 820px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .previews, .steps, .grid-2 { grid-template-columns: 1fr; }
+    .nav-links .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 108 108" aria-hidden="true">
+        <defs>
+          <linearGradient id="sfGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#63F0CB"/>
+            <stop offset="100%" stop-color="#52D8FF"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="14" width="80" height="80" rx="24" fill="url(#sfGrad)"/>
+        <path fill="#041A1B" d="M54,30 C56.2,43.5 64.5,51.8 78,54 C64.5,56.2 56.2,64.5 54,78 C51.8,64.5 43.5,56.2 30,54 C43.5,51.8 51.8,43.5 54,30 Z"/>
+        <circle cx="71.5" cy="34" r="3" fill="#041A1B"/>
+        <circle cx="37" cy="74" r="2" fill="rgba(4,26,27,0.7)"/>
+      </svg>
+      <span>SkinForge MLBB</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#install">Install Guide</a>
+      <a class="hide-sm" href="#verify">Verify APK</a>
+      <a href="./privacy-policy.html">Privacy</a>
+      <a class="nav-cta" href="./download.html">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="pill"><span class="dot"></span> <span id="hero-badge">Version 1.6.0 · Android 8.0 – 15</span></div>
+    <h1>Client-Side <span class="grad">Skin Studio</span> for Mobile Legends</h1>
+    <p class="sub">
+      Apply custom hero skins safely with automatic original-file backups, in-match mini-patch sync, and one-tap restore. No root required.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="./download.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="cta-label">Download APK (v1.6.0)</span>
+      </a>
+      <a class="btn btn-secondary" href="#install">How to Install</a>
+    </div>
+    <div class="meta-line">
+      <span>Size: <strong id="meta-size">8.2 MB</strong></span>
+      <span>Package: <strong>com.skinforge.mlbb</strong></span>
+      <span>Updated: <strong id="meta-date">Dec 26, 2026</strong></span>
+    </div>
+  </section>
+
+  <!--
+    OPTIONAL WEB AD SLOT (Top Banner — e.g. 728x90 / 320x50)
+    Paste your web ad network script (Monetag, Adsterra, etc.) inside this div.
+    While empty, this block takes zero space.
+  -->
+  <div id="ad-slot-home-top" class="ad-slot"></div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num mint">134</div>
+      <div class="stat-label">MLBB Heroes</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num gold">1,232+</div>
+      <div class="stat-label">Catalog Skins</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num cyan">1-Tap</div>
+      <div class="stat-label">Backup &amp; Restore</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">No Root</div>
+      <div class="stat-label">Shizuku Ready</div>
+    </div>
+  </div>
+
+  <!-- APP UI PREVIEWS -->
+  <section id="preview">
+    <div class="sec-head">
+      <span class="sec-tag">Inside the App</span>
+      <h2>Built for speed, clarity, and safe restores</h2>
+      <p class="sec-sub">Dark modern Jetpack Compose interface — everything from pack checks to live looks in one place.</p>
+    </div>
+
+    <div class="previews">
+      <!-- Screen 1: Home -->
+      <div class="phone">
+        <div class="phone-bar"><span>9:41</span><div class="phone-pill"></div><span>5G</span></div>
+        <div class="mock-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="badge badge-mint">● Shizuku Connected</span>
+            <span style="font-size:.72rem;color:var(--text-muted)">v1.6.0</span>
+          </div>
+          <p class="mock-title">SkinForge Studio</p>
+          <p class="mock-sub">MLBB detected · Auto-backup enabled</p>
+        </div>
+        <div class="mock-row">
+          <div>
+            <div style="font-weight:700">Tigreal · Celestial General</div>
+            <div style="font-size:.72rem;color:var(--text-muted)">Synced to mini_patch</div>
+          </div>
+          <span class="badge badge-mint">Live</span>
+        </div>
+        <div class="mock-row">
+          <div>
+            <div style="font-weight:700">Granger · Exorcist</div>
+            <div style="font-size:.72rem;color:var(--text-muted)">Backup saved</div>
+          </div>
+          <span class="badge badge-gold">Restore</span>
+        </div>
+        <div class="phone-caption"><strong>Home Dashboard</strong> — Track live looks &amp; restore anytime</div>
+      </div>
+
+      <!-- Screen 2: Library -->
+      <div class="phone">
+        <div class="phone-bar"><span>9:41</span><div class="phone-pill"></div><span>5G</span></div>
+        <div class="mock-chips">
+          <span class="chip active">All</span>
+          <span class="chip">Collector</span>
+          <span class="chip">Legend</span>
+          <span class="chip">Collab</span>
+        </div>
+        <div class="mock-row">
+          <div>
+            <div style="font-weight:700">Cyclops</div>
+            <div style="font-size:.72rem;color:var(--text-muted)">Master Yoda · Alias verified</div>
+          </div>
+          <span class="badge badge-violet">Collab</span>
+        </div>
+        <div class="mock-row">
+          <div>
+            <div style="font-weight:700">Aurora</div>
+            <div style="font-size:.72rem;color:var(--text-muted)">Aquarius · Pack verified</div>
+          </div>
+          <span class="badge badge-gold">Zodiac</span>
+        </div>
+        <div class="mock-row">
+          <div>
+            <div style="font-weight:700">Balmond</div>
+            <div style="font-size:.72rem;color:var(--text-muted)">Razor Edge · Ready</div>
+          </div>
+          <span class="badge badge-mint">Verified</span>
+        </div>
+        <div class="phone-caption"><strong>Skin Library</strong> — Filter 134 heroes by role &amp; tier</div>
+      </div>
+
+      <!-- Screen 3: Apply Pipeline -->
+      <div class="phone">
+        <div class="phone-bar"><span>9:41</span><div class="phone-pill"></div><span>5G</span></div>
+        <div class="mock-card">
+          <span class="badge badge-mint" style="margin-bottom:8px;">✓ Pack Verified</span>
+          <p class="mock-title">Applying Skin…</p>
+          <p class="mock-sub">1. Stripping wrapper folders<br>2. Backing up original assets<br>3. Mirroring to mini_patch slots</p>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+        </div>
+        <div class="mock-row">
+          <span style="font-weight:700;color:var(--mint)">Ready to Launch MLBB</span>
+          <span style="color:var(--mint);font-weight:800">→</span>
+        </div>
+        <div class="phone-caption"><strong>Smart Pipeline</strong> — Works in-match, not just in prep</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="sec-head">
+      <span class="sec-tag">Why SkinForge</span>
+      <h2>Fixes the biggest headaches of MLBB skin packs</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon">↺</div>
+        <h3>1-Tap Backup &amp; Clean Restore</h3>
+        <p>Before overwriting any game file, SkinForge saves a local backup of the original assets so you can return any hero — or all heroes — to default with one tap.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>In-Match Mini-Patch Sync</h3>
+        <p>Automatically strips creator wrapper folders and mirrors <code>Art</code>, <code>Audio</code>, <code>UI</code>, and <code>AstcInPack</code> into active <code>mini_patch</code> slots so skins load inside real matches.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✓</div>
+        <h3>Hero Alias Pack Checker</h3>
+        <p>Validates downloaded packs against known hero codenames and legacy aliases before applying, catching wrong-hero or broken archives early.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">↑</div>
+        <h3>Live Catalog &amp; OTA Updates</h3>
+        <p>Refreshes skin sources directly from the live catalog and notifies you inside the app whenever a newer signed SkinForge release is available.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL GUIDE -->
+  <section id="install">
+    <div class="sec-head">
+      <span class="sec-tag">Quick Start</span>
+      <h2>Install in 3 easy steps</h2>
+    </div>
+    <div class="steps">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Download &amp; Install APK</h3>
+        <p>Tap <a href="./download.html">Download APK</a>, open the downloaded file, and allow <strong>Install unknown apps</strong> for your browser when Android prompts.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Connect Storage Access</h3>
+        <p>On Android 11–15, start <a href="https://shizuku.rikka.app/" target="_blank" rel="noopener">Shizuku</a> via Wireless Debugging and authorize SkinForge. On Android 8–10, grant standard storage permission.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Apply &amp; Play</h3>
+        <p>Open the Library tab, pick your hero and skin, tap <strong>Apply</strong>, then open Mobile Legends and select the hero's default skin in match prep.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFY / CHANGELOG -->
+  <section id="verify">
+    <div class="sec-head">
+      <span class="sec-tag">Transparency</span>
+      <h2>Verify your download</h2>
+      <p class="sec-sub">Every official APK is signed with the same release certificate and published directly on GitHub Releases.</p>
+    </div>
+    <div class="verify-box">
+      <div>
+        <div style="font-weight:750;margin-bottom:4px;">Latest release notes (<span id="notes-ver">v1.6.0</span>)</div>
+        <div id="release-notes" style="color:var(--text-2);font-size:.93rem;">Balmond Razor Edge and Vulcan Lionheart sources corrected; Tigreal collector sources refreshed; over-the-air app updates built in.</div>
+      </div>
+      <div>
+        <div style="font-size:.82rem;font-weight:700;color:var(--text-2);margin-bottom:6px;">APK SHA-256 Checksum</div>
+        <div class="hash-row">
+          <code id="apk-sha">b598bd47ff6a2cd1c279fbf0010f9b67db52f84fc847e41466e12e8107096e0a</code>
+          <button class="mini-btn" type="button" id="copy-sha">Copy</button>
+          <a class="mini-btn" id="vt-link" href="https://www.virustotal.com/gui/file/b598bd47ff6a2cd1c279fbf0010f9b67db52f84fc847e41466e12e8107096e0a" target="_blank" rel="noopener">Check on VirusTotal ↗</a>
+        </div>
+      </div>
+      <div style="font-size:.82rem;color:var(--text-muted);">
+        Signing certificate SHA-256: <code style="color:var(--text-2)">f3f014eb2ca7c4f1cf7247b240dd4749135ea704f1395d579a2ba7c36673258a</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head">
+      <span class="sec-tag">FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+    <details>
+      <summary>Do other players see the skin?</summary>
+      <p>No — SkinForge is strictly client-side. Only you see the custom visuals and effects on your own device; server-side game mechanics and stats are never modified.</p>
+    </details>
+    <details>
+      <summary>Do I need a rooted phone?</summary>
+      <p>No. On Android 11–15, SkinForge uses Shizuku (enabled through Android's built-in Wireless Debugging) to access MLBB's <code>Android/data</code> folder safely without root.</p>
+    </details>
+    <details>
+      <summary>How do I remove a skin and go back to default?</summary>
+      <p>Open the <strong>Home</strong> tab → <strong>Live looks</strong> and tap <strong>Restore</strong> on a single hero or <strong>Restore all</strong>. SkinForge restores the original files it backed up before applying.</p>
+    </details>
+    <details>
+      <summary>Why does Android show a warning when installing an APK?</summary>
+      <p>Android displays a standard warning for any app downloaded outside the Google Play Store. You can verify the APK's SHA-256 checksum above and check it on VirusTotal before installing.</p>
+    </details>
+  </section>
+
+  <!-- SHARE / COMMUNITY -->
+  <div class="share-box">
+    <div>
+      <h3>Enjoying SkinForge MLBB?</h3>
+      <p>Share this page with your squad so they always get the newest official APK.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button class="btn btn-primary" type="button" id="share-btn">Share Download Link</button>
+      <a class="btn btn-secondary" href="https://github.com/Light742/SkinForge-MLBB/issues" target="_blank" rel="noopener">Request a Skin</a>
+      <!-- Optional support button: uncomment and paste your Ko-fi / GCash / Patreon link
+      <a class="btn btn-secondary" href="https://ko-fi.com/YOUR_HANDLE" target="_blank" rel="noopener">☕ Support Dev</a>
+      -->
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div><strong>SkinForge MLBB</strong> · Made by Clinton Alvaro (Light742)</div>
+      <div class="foot-links">
+        <a href="./download.html">Download</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="https://github.com/Light742/SkinForge-MLBB/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        <a href="https://github.com/Light742/SkinForge-MLBB/issues" target="_blank" rel="noopener">Support / Issues</a>
+      </div>
+    </div>
+    <div>SkinForge MLBB is an independent, unofficial fan tool and is not affiliated with, endorsed by, or sponsored by Moonton or Mobile Legends: Bang Bang.</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    function formatBytes(bytes) {
+      if (!bytes || isNaN(bytes)) return "8.2 MB";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+    function formatDate(iso) {
+      if (!iso) return "";
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    fetch("./update.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        if (data.versionName) {
+          document.getElementById("hero-badge").textContent = "Version " + data.versionName + " · Android 8.0 – 15";
+          document.getElementById("cta-label").textContent = "Download APK (v" + data.versionName + ")";
+          document.getElementById("notes-ver").textContent = "v" + data.versionName;
+        }
+        if (data.sizeBytes) {
+          document.getElementById("meta-size").textContent = formatBytes(data.sizeBytes);
+        }
+        if (data.releasedAt) {
+          var ds = formatDate(data.releasedAt);
+          if (ds) document.getElementById("meta-date").textContent = ds;
+        }
+        if (data.notes) {
+          document.getElementById("release-notes").textContent = data.notes;
+        }
+        if (data.sha256) {
+          document.getElementById("apk-sha").textContent = data.sha256;
+          document.getElementById("vt-link").href = "https://www.virustotal.com/gui/file/" + encodeURIComponent(data.sha256);
+        }
+      })
+      .catch(function () {});
+
+    var copyBtn = document.getElementById("copy-sha");
+    copyBtn.addEventListener("click", function () {
+      var text = document.getElementById("apk-sha").textContent.trim();
+      navigator.clipboard.writeText(text).then(function () {
+        copyBtn.textContent = "Copied!";
+        setTimeout(function () { copyBtn.textContent = "Copy"; }, 1800);
+      }).catch(function () {});
+    });
+
+    var shareBtn = document.getElementById("share-btn");
+    shareBtn.addEventListener("click", function () {
+      var url = "https://light742.github.io/SkinForge-MLBB/";
+      if (navigator.share) {
+        navigator.share({
+          title: "SkinForge MLBB — Android Skin Studio",
+          text: "Download SkinForge MLBB for Android (1,232+ skins, 1-tap restore, no root):",
+          url: url
+        }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () {
+          shareBtn.textContent = "Link Copied!";
+          setTimeout(function () { shareBtn.textContent = "Share Download Link"; }, 2000);
+        }).catch(function () {});
+      }
+    });
+  })();
+</script>
+</body>
+</html>
