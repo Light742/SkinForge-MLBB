@@ -2,8 +2,8 @@
     "versionCode":  7,
     "versionName":  "1.6.0",
     "apkUrl":  "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.6.0/SkinForge-MLBB-1.6.0.apk",
-    "sha256":  "51cb604746170a6522f8cf0bd821705b647d424f24415e6d4be2111004282f11",
-    "sizeBytes":  8599973,
-    "notes":  "Balmond Razor Edge and Vulcan Lionheart sources corrected; Tigreal/catalog sources refreshed; over-the-air app updates now built in.",
-    "releasedAt":  "2026-12-26T19:35:00+08:00"
+    "sha256":  "b598bd47ff6a2cd1c279fbf0010f9b67db52f84fc847e41466e12e8107096e0a",
+    "sizeBytes":  8600289,
+    "notes":  "Balmond Razor Edge and Vulcan Lionheart sources corrected; Tigreal collector sources refreshed; over-the-air app updates built in.",
+    "releasedAt":  "2026-12-26T19:51:00+08:00"
 }
