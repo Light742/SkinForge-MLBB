@@ -1,9 +1,9 @@
 {
-    "versionCode":  8,
-    "versionName":  "1.7.0",
-    "apkUrl":  "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.7.0/SkinForge-MLBB-1.7.0.apk",
-    "sha256":  "9d6997604fc7694e72c7fd683d6f285544e15dcb1171ee011d2f394626e15493",
-    "sizeBytes":  12179465,
-    "notes":  "Fixed Tigreal, Balmond (Bioroid mech, Vulcan Lionheart, Razor Edge) and Hilda skin packs; catalog updates now refresh URLs and auto-clear stale cached packs; added in-app OTA auto-updater; added 1-tap folder access without Shizuku (Android 11-13) with Shizuku fallback.",
-    "releasedAt":  "2026-12-27T08:28:00+08:00"
+    "versionCode":  9,
+    "versionName":  "1.8.0",
+    "apkUrl":  "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.8.0/SkinForge-MLBB-1.8.0.apk",
+    "sha256":  "68b1a5a1d2e4abe3b8d327d29c70e84dda64fc3aa16dd843e6f4bac2a1924f53",
+    "sizeBytes":  12195849,
+    "notes":  "Fixed in-match default skin fallback on Balmond Vulcan Lionheart, Tigreal, and other heroes by clearing MLBB vfslight cache overrides on apply (cleanly restored on Restore); fixed Hilda latest skin wrong-resources bug by skipping outdated global shared UI atlases (Atlas_Hero_Head / Atlas_ShareBackground) and global ShaderVariants; fixed remote and in-app skin catalog updater with CDN cache-busting and auto-refresh.",
+    "releasedAt":  "2026-12-27T09:05:00+08:00"
 }
