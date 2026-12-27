@@ -1,9 +1,8 @@
 {
-    "versionCode":  9,
-    "versionName":  "1.8.0",
-    "apkUrl":  "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.8.0/SkinForge-MLBB-1.8.0.apk",
-    "sha256":  "68b1a5a1d2e4abe3b8d327d29c70e84dda64fc3aa16dd843e6f4bac2a1924f53",
-    "sizeBytes":  12195849,
-    "notes":  "Fixed in-match default skin fallback on Balmond Vulcan Lionheart, Tigreal, and other heroes by clearing MLBB vfslight cache overrides on apply (cleanly restored on Restore); fixed Hilda latest skin wrong-resources bug by skipping outdated global shared UI atlases (Atlas_Hero_Head / Atlas_ShareBackground) and global ShaderVariants; fixed remote and in-app skin catalog updater with CDN cache-busting and auto-refresh.",
-    "releasedAt":  "2026-12-27T09:05:00+08:00"
+    "notes":  "Balmond Vulcan Lionheart complete 98-file pack + WriteCache XXH64 registration + 256-chunk VFS cache eviction + SAF folder scope fix + ModsFire \u0026 MediaFire resolvers + 26 newly verified missing hero skin packs (1,080 ready packs across 134 heroes).",
+    "versionName":  "1.9.0",
+    "sha256":  "bafc1a27bb94eed578dad58d37513cb61617f47c6f6ef01080e335fad90e3d04",
+    "versionCode":  10,
+    "sizeBytes":  12208529,
+    "apkUrl":  "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.9.0/SkinForge-MLBB-1.9.0.apk"
 }
