@@ -1,8 +1,8 @@
 {
-    "notes":  "Balmond Vulcan Lionheart complete 98-file pack + WriteCache XXH64 registration + 256-chunk VFS cache eviction + SAF folder scope fix + ModsFire \u0026 MediaFire resolvers + 26 newly verified missing hero skin packs (1,080 ready packs across 134 heroes).",
-    "versionName":  "1.9.0",
-    "sha256":  "bafc1a27bb94eed578dad58d37513cb61617f47c6f6ef01080e335fad90e3d04",
-    "versionCode":  10,
-    "sizeBytes":  12208529,
-    "apkUrl":  "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.9.0/SkinForge-MLBB-1.9.0.apk"
+  "versionCode": 11,
+  "versionName": "1.9.1",
+  "apkUrl": "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.9.1/SkinForge-MLBB-1.9.1.apk",
+  "sha256": "290b2dba0ab8cc498cdb1831956b5302fb0fbb022c29db8fde35e24fbf0ef115",
+  "sizeBytes": 12224917,
+  "notes": "Fixes Balmond Vulcan Lionheart, Tigreal Celestial General, and starter heroes showing the default 3D model in-match: full compacted/hex MLBB vfslight discovery, guaranteed SAF truncation, and Unity5Resource.ini starter-hero unlocking. After updating, tap Reapply once on Balmond & Tigreal."
 }
