@@ -1,9 +1,9 @@
-﻿{
-    "versionCode":  7,
-    "versionName":  "1.6.0",
-    "apkUrl":  "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.6.0/SkinForge-MLBB-1.6.0.apk",
-    "sha256":  "b598bd47ff6a2cd1c279fbf0010f9b67db52f84fc847e41466e12e8107096e0a",
-    "sizeBytes":  8600289,
-    "notes":  "Balmond Razor Edge and Vulcan Lionheart sources corrected; Tigreal collector sources refreshed; over-the-air app updates built in.",
-    "releasedAt":  "2026-12-26T19:51:00+08:00"
+{
+    "versionCode":  8,
+    "versionName":  "1.7.0",
+    "apkUrl":  "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.7.0/SkinForge-MLBB-1.7.0.apk",
+    "sha256":  "9d6997604fc7694e72c7fd683d6f285544e15dcb1171ee011d2f394626e15493",
+    "sizeBytes":  12179465,
+    "notes":  "Fixed Tigreal, Balmond (Bioroid mech, Vulcan Lionheart, Razor Edge) and Hilda skin packs; catalog updates now refresh URLs and auto-clear stale cached packs; added in-app OTA auto-updater; added 1-tap folder access without Shizuku (Android 11-13) with Shizuku fallback.",
+    "releasedAt":  "2026-12-27T08:28:00+08:00"
 }
