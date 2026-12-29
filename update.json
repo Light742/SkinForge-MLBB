@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "1.9.1",
-  "apkUrl": "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.9.1/SkinForge-MLBB-1.9.1.apk",
-  "sha256": "290b2dba0ab8cc498cdb1831956b5302fb0fbb022c29db8fde35e24fbf0ef115",
-  "sizeBytes": 12224917,
-  "notes": "Fixes Balmond Vulcan Lionheart, Tigreal Celestial General, and starter heroes showing the default 3D model in-match: full compacted/hex MLBB vfslight discovery, guaranteed SAF truncation, and Unity5Resource.ini starter-hero unlocking. After updating, tap Reapply once on Balmond & Tigreal."
+  "versionCode": 12,
+  "versionName": "1.9.2",
+  "apkUrl": "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.9.2/SkinForge-MLBB-1.9.2.apk",
+  "sha256": "6805b35f284a34deaa026abed951aa03146561c6e016fa8e585ac25e237f8dc6",
+  "sizeBytes": 12224913,
+  "notes": "Fixes applied skins disappearing when multiple skins are active: aligns UpdateFile_WriteCache_xxh.txt with MLBB's MLR1 manifest so MLBB stops re-downloading default skins over your applied heroes, blocks cross-hero pack overwrites, re-enforces all active skins on every apply, and adds a 1-tap Re-sync all button on Home."
 }
