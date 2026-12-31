@@ -1,8 +1,9 @@
 {
-  "versionCode": 12,
-  "versionName": "1.9.2",
-  "apkUrl": "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.9.2/SkinForge-MLBB-1.9.2.apk",
-  "sha256": "6805b35f284a34deaa026abed951aa03146561c6e016fa8e585ac25e237f8dc6",
-  "sizeBytes": 12224913,
-  "notes": "Fixes applied skins disappearing when multiple skins are active: aligns UpdateFile_WriteCache_xxh.txt with MLBB's MLR1 manifest so MLBB stops re-downloading default skins over your applied heroes, blocks cross-hero pack overwrites, re-enforces all active skins on every apply, and adds a 1-tap Re-sync all button on Home."
+  "versionCode": 13,
+  "versionName": "1.9.3",
+  "apkUrl": "https://github.com/Light742/SkinForge-MLBB/releases/download/v1.9.3/SkinForge-MLBB-1.9.3.apk",
+  "sha256": "963d8a42fffcbe5378866526c1e8030ddf59f1682bb8c9806eccd2826adb0db4",
+  "sizeBytes": 12241369,
+  "notes": "Fixes Freya Ardent Blaze in-match 3D hero cosmetics: adds Mola FNV-1a 64 vfslight eviction and loose assets/mola/ cleanup, upgrades Freya Ardent Blaze to a unified MLBB 22.1.88 pack covering both Default (Valkyrie) and Basic (Dark Rose) hosted on GitHub CDN, and bypasses GitHub Raw's 5-minute cache for instant catalog updates.",
+  "releasedAt": "2026-12-31T09:05:29Z"
 }
